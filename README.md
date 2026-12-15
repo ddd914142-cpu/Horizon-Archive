@@ -16,4 +16,16 @@
 
 ## English
 
-Horizon Archive is an unofficial Windows application for browsing the Forza Horizon 6 catalogue, tracking a garage and comparing cars. It is not affiliated with or endorsed by Microsoft or the game developers. The first release is being prepared; garage PI can be approximate.
+An unofficial Windows application for the Forza Horizon 6 catalogue and your personal garage.
+
+### Features
+
+- Search and filter the catalogue, track your collection, and view statistics.
+- Import your garage from an available save, including individual car instances and installed upgrades.
+- Compare cars, customize the appearance, and create backups.
+
+### Status
+
+The project is being prepared for its first release. Two versions are planned for Windows x64: self-contained (includes .NET) and framework-dependent (requires .NET 10 Desktop Runtime). Both require WebView2 Runtime. Garage car PI values may be calculated approximately.
+
+The application is not affiliated with Microsoft or the developers of Forza. Game data is read locally. The provenance of certain binary resources included in a third-party library remains unverified.
