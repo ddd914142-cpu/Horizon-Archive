@@ -1,0 +1,98 @@
+/* Explicit opt-in; the existing Horizon styles remain the fallback until a theme is applied. */
+:root.theme-enabled .topbar{background:var(--theme-nav)}
+:root.theme-enabled .btn{background:var(--theme-button);color:var(--theme-button-text);border-color:var(--theme-button-border)}
+:root.theme-enabled .btn:hover{border-color:var(--theme-button-hover)}
+:root.theme-enabled .btn.primary{background:var(--theme-button-primary);border-color:var(--theme-button-primary);color:var(--theme-button-primary-text)}
+:root.theme-enabled .btn.primary:hover{border-color:var(--theme-button-hover)}
+:root.theme-enabled .data-popover{background:var(--theme-menu);color:var(--theme-menu-text)}
+:root.theme-enabled .field{background:var(--theme-input);color:var(--theme-input-text);border-color:var(--theme-input-border)}
+:root.theme-enabled .field:focus{outline-color:var(--theme-input-focus)}
+:root.theme-enabled .table-wrap,:root.theme-enabled tbody tr{background:var(--theme-table);color:var(--theme-table-text)}
+:root.theme-enabled thead th{background:var(--theme-table-header)}
+:root.theme-enabled tbody tr:nth-child(even){background:var(--theme-table-alternate)}
+:root.theme-enabled tbody tr:hover{background:var(--theme-table-hover)}
+:root.theme-enabled td{border-top-color:var(--theme-table-separator)}
+:root.theme-enabled .garage-card{background:var(--theme-card);border-color:var(--theme-card-border)}
+:root.theme-enabled .car-preview{background:var(--theme-card-preview)}
+:root.theme-enabled .car-dialog{background:var(--theme-modal);color:var(--theme-modal-text)}
+:root.theme-enabled .car-dialog::backdrop{background:var(--theme-backdrop)}
+:root.theme-enabled .settings-dialog{background:var(--theme-modal);color:var(--theme-modal-text)}
+:root.theme-enabled .settings-dialog::backdrop{background:var(--theme-backdrop)}
+:root.theme-enabled .stat:not([aria-pressed="true"]),:root.theme-enabled .stats-card{background:var(--theme-panel);border-color:var(--theme-panel-border)}
+
+:root.theme-enabled .context-menu{background:var(--theme-menu);color:var(--theme-menu-text)}
+:root.theme-enabled .context-menu button{color:var(--theme-menu-text)}
+:root.theme-enabled .context-menu button:hover,:root.theme-enabled .context-menu button:focus-visible{background:var(--theme-menu-hover)}
+:root.theme-enabled .car-dialog>.dialog-head{background:var(--theme-modal)}
+:root.theme-enabled .part-item{background:var(--theme-table);color:var(--theme-table-text);border-color:var(--theme-panel-border)}
+:root.theme-enabled .stats-switch [aria-pressed="true"],:root.theme-enabled .stat-filter[aria-pressed="true"],:root.theme-enabled .settings-nav button[aria-selected="true"]{background:var(--theme-panel-raised)}
+:root.theme-enabled .progress-track,:root.theme-enabled .distribution-track{background:var(--theme-chart-track)}
+:root.theme-enabled .radar-grid,:root.theme-enabled .radar-axis{stroke:var(--theme-chart-grid)}
+:root.theme-enabled .radar-label{fill:var(--theme-chart-label)}
+:root.theme-enabled .delta-negative,:root.theme-enabled .rating-delta.delta-negative{color:var(--theme-negative)}
+:root.theme-enabled .rating-segment.loss{background:var(--theme-negative)}
+:root.theme-enabled .class-tag[data-class="D"]{background:var(--theme-class-d)}
+:root.theme-enabled .class-tag[data-class="C"]{background:var(--theme-class-c)}
+:root.theme-enabled .class-tag[data-class="B"]{background:var(--theme-class-b)}
+:root.theme-enabled .class-tag[data-class="A"]{background:var(--theme-class-a)}
+:root.theme-enabled .class-tag[data-class="S1"]{background:var(--theme-class-s1)}
+:root.theme-enabled .class-tag[data-class="S2"]{background:var(--theme-class-s2)}
+:root.theme-enabled .class-tag[data-class="R"]{background:var(--theme-class-r)}
+:root.theme-enabled .class-tag[data-class="X"]{background:var(--theme-class-x)}
+:root.theme-enabled .tab{color:var(--theme-nav-text)}
+:root.theme-enabled .tab[aria-selected="true"]{color:var(--theme-nav-active);border-bottom-color:var(--theme-nav-active)}
+:root.theme-enabled .year-bar,:root.theme-enabled .progress-fill{background:var(--theme-chart-accent)}
+:root.theme-enabled .delta-positive,:root.theme-enabled .rating-best,:root.theme-enabled .rating-delta.delta-positive{color:var(--theme-positive)}
+:root.theme-enabled .settings-warning{border-color:var(--theme-warning)}
+:root.theme-enabled .settings-error.is-error,:root.theme-enabled .theme-editor-error{color:var(--theme-error)}
+:root.theme-enabled ::-webkit-scrollbar{background:var(--theme-scroll-track)}
+:root.theme-enabled ::-webkit-scrollbar-thumb{background:var(--theme-scroll-thumb)}
+/* Reserve the hit area so widening the visible thumb never shifts the page. */
+html::-webkit-scrollbar,body::-webkit-scrollbar{width:14px}
+html::-webkit-scrollbar-thumb,body::-webkit-scrollbar-thumb{background:var(--theme-scroll-thumb,#69776d);background-clip:padding-box;border:1px solid transparent;border-left-width:7px;border-radius:8px}
+html.scrollbar-near::-webkit-scrollbar-thumb,html.scrollbar-near body::-webkit-scrollbar-thumb,html::-webkit-scrollbar-thumb:hover,body::-webkit-scrollbar-thumb:hover,html::-webkit-scrollbar-thumb:active,body::-webkit-scrollbar-thumb:active{border-width:1px}
+:root.theme-enabled .theme-editor-dialog{background:var(--theme-modal);color:var(--theme-modal-text);border-color:var(--line)}
+:root.theme-enabled .theme-editor-dialog .theme-editor-error{color:var(--theme-error)}
+
+/* Surface alpha affects only backgrounds; text, images and controls remain opaque. */
+:root.background-translucent{--readable-surface:max(90%,var(--surface-table,var(--surface-opacity)));--readable-navigation:max(90%,var(--surface-navigation,var(--surface-opacity)));--readable-dialog:max(90%,var(--surface-dialog,var(--surface-opacity)))}
+:root.background-active .tabs{background:color-mix(in srgb,var(--theme-nav,#1a221e) var(--readable-navigation,100%),transparent);border-radius:calc(8px * var(--ui-radius-scale,1))}
+:root.background-translucent .topbar{background:color-mix(in srgb,var(--theme-nav,#1a221e) var(--readable-navigation),transparent)}
+:root.background-translucent .stat:not([aria-pressed="true"]){background:color-mix(in srgb,var(--theme-panel,var(--panel)) var(--readable-surface),transparent)}
+:root.background-translucent .stats-card{background:color-mix(in srgb,var(--theme-panel,var(--panel)) var(--surface-panel,var(--surface-opacity)),transparent)}
+:root.background-translucent .garage-card{background:color-mix(in srgb,var(--theme-card,var(--panel)) var(--surface-card,var(--surface-opacity)),transparent)}
+:root.background-translucent .catalog-toolbar{background:color-mix(in srgb,var(--bg) var(--readable-navigation),transparent)}
+:root.background-translucent .table-wrap{background:transparent}
+:root.background-translucent .table-wrap tbody tr{background:color-mix(in srgb,var(--theme-table,#161c18) var(--readable-surface),transparent)}
+:root.background-translucent .table-wrap tbody tr:nth-child(even){background:color-mix(in srgb,var(--theme-table-alternate,#1b231e) var(--readable-surface),transparent)}
+:root.background-translucent .table-wrap tbody tr:hover{background:color-mix(in srgb,var(--theme-table-hover,#253029) var(--readable-surface),transparent)}
+:root .part-icon{background:var(--part-preview-bg,#fff)}
+:root:not(.theme-enabled) .car-preview,:root.theme-enabled .car-preview{background:var(--car-preview-bg,var(--theme-card-preview,#fff))}
+:root.resource-saving *,:root.resource-saving *::before,:root.resource-saving *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important;backdrop-filter:none!important}
+
+:root.background-translucent .settings-dialog,:root.background-translucent .car-dialog{background:color-mix(in srgb,var(--theme-modal,var(--panel)) var(--readable-dialog),transparent)}
+:root.surface-blurred.background-translucent .stats-card,:root.surface-blurred.background-translucent .garage-card,:root.surface-blurred.background-translucent .topbar,:root.surface-blurred.background-translucent .tabs,:root.surface-blurred.background-translucent .settings-dialog,:root.surface-blurred.background-translucent .car-dialog{backdrop-filter:blur(var(--surface-blur,0px))}
+/* Secondary table text follows the active palette, including light themes. */
+:root.theme-enabled .table-wrap thead th,:root.theme-enabled .table-wrap .year-cell,:root.theme-enabled .table-wrap .make,:root.theme-enabled .table-wrap .collection{color:var(--muted)}
+:root.theme-enabled .table-wrap th.sort:hover{color:var(--lime)}
+/* Comparison and detail annotations follow the active theme. */
+:root.theme-enabled .rating-table th{color:var(--muted)}
+:root.theme-enabled .radar-scale{fill:var(--muted)}
+:root.theme-enabled .part-group summary span{background:var(--theme-panel-raised);color:var(--muted)}
+:root.theme-enabled .reference-badge{background:var(--theme-panel-raised);color:var(--theme-nav-active)}
+:root.theme-enabled .single-radar .radar-series{stroke:var(--theme-chart-accent);fill:var(--theme-chart-accent)}
+:root.theme-enabled .single-radar .radar-key span:last-child{color:var(--theme-chart-accent)}
+
+/* Keep comparison contours distinguishable against themed dialog surfaces. */
+:root.theme-enabled{
+ --compare-color-0:color-mix(in srgb,#d4ff4f 55%,var(--text) 45%);
+ --compare-color-1:color-mix(in srgb,#58baff 55%,var(--text) 45%);
+ --compare-color-2:color-mix(in srgb,#ff6f80 55%,var(--text) 45%);
+ --compare-color-3:color-mix(in srgb,#e5a84c 55%,var(--text) 45%);
+ --compare-color-4:color-mix(in srgb,#c68fff 55%,var(--text) 45%);
+ --compare-color-5:color-mix(in srgb,#4be2bd 55%,var(--text) 45%);
+ --compare-color-6:color-mix(in srgb,#ff8bd4 55%,var(--text) 45%);
+ --compare-color-7:color-mix(in srgb,#e4df68 55%,var(--text) 45%);
+ --compare-color-8:color-mix(in srgb,#91aaff 55%,var(--text) 45%);
+ --compare-color-9:color-mix(in srgb,#ffad72 55%,var(--text) 45%);
+}

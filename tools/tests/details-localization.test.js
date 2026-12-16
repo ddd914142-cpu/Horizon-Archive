@@ -1,0 +1,28 @@
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
+const vm = require('node:vm');
+const root = path.resolve(__dirname,'../..');
+const read = f => fs.readFileSync(path.join(root,f),'utf8');
+const locales = Object.fromEntries(['ru','en'].map(l=>[l,JSON.parse(read(`WebUI/locales/${l}.json`))]));
+locales.de={'upgrade.name.123':'Rennbremsen <test>','upgrade.category.456':'Fahrwerk'};
+const elements={};
+const element=id=>elements[id]??=({textContent:'',innerHTML:'',addEventListener(){},setAttribute(){},getAttribute(){return null},querySelectorAll(){return []},showModal(){this.open=true},close(){this.open=false}});
+const sandbox={window:{HA_INITIAL:{locales}},Intl,Number,String,Object,Map,document:{body:{append(){}},createElement:()=>element('dialog')},$:element,profileInstances:[],badge:()=>'<b>X</b>',singleCarRatings:()=>'<svg></svg>',esc:x=>String(x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))};
+sandbox.instanceDisplayName=instance=>instance.name;
+vm.createContext(sandbox);
+vm.runInContext(read('WebUI/js/localization.js')+'\n'+read('WebUI/js/units.js')+'\n'+read('WebUI/js/details.js')+'\nthis.i18n=HorizonI18n;this.show=showCarDetails;this.groups=groupUpgrades;this.dimension=partDimension;',sandbox);
+const instance={instanceId:'id/3',name:'Mazda',class:'X',performanceIndex:999,upgrades:[{slot:'Brakes',name:'Гоночные тормоза',nameEnglish:'Race Brakes',category:'Шасси',categoryEnglish:'Platform',categoryKey:'area.platform',iconPath:'one'},{slot:'SpringDamper',name:'Пружины',category:'Шасси',categoryKey:'area.platform',iconPath:'two'},{slot:'Mystery',level:2,category:'Другое',categoryEnglish:'Other',categoryKey:'area.other'}],unresolvedUpgrades:[{slot:'Brakes',partId:4}]};
+for(const lang of ['ru','en']){sandbox.i18n.setLanguage(lang);sandbox.show(instance);const html=elements['car-dialog-content'].innerHTML;assert.match(html,lang==='ru'?/Гоночные тормоза/:/Race Brakes/);assert.match(html,lang==='ru'?/Шасси/:/Platform/);assert.match(html,/Пружины/);assert.match(html,/part\/id%2F3\/1/);assert.match(html,/ID 4/);assert.equal(sandbox.groups(instance.upgrades).length,2);}
+assert.match(elements['car-dialog-content'].innerHTML,/Level 2/);
+sandbox.window.horizonImageOptions={showUpgradeImages:false};sandbox.show(instance);assert.doesNotMatch(elements['car-dialog-content'].innerHTML,/class="part-icon"/);assert.match(elements['car-dialog-content'].innerHTML,/Race Brakes/);
+sandbox.show({...instance,upgrades:[],unresolvedUpgrades:[]});assert.match(elements['car-dialog-content'].innerHTML,/No installed aftermarket parts/);
+sandbox.show({...instance,class:'',performanceIndex:null});assert.doesNotMatch(elements['car-dialog-content'].innerHTML,/<b>X<\/b>/);assert.match(elements['car-dialog-content'].innerHTML,/— PI/);
+sandbox.show(instance);assert.match(elements['car-dialog-content'].innerHTML,/<b>X<\/b>/);
+sandbox.i18n.setLanguage('en');sandbox.window.horizonLengthUnit='in';assert.equal(sandbox.dimension({slot:'TireWidthFront',details:'254 мм'}),'10 in');sandbox.window.horizonLengthUnit='mm';assert.equal(sandbox.dimension({slot:'RimSizeFront',details:'20″'}),'508 mm');assert.equal(sandbox.dimension({slot:'Brakes',details:'20″'}),'20″');assert.equal(sandbox.dimension({slot:'TireWidthFront',details:'unknown'}),'unknown');
+sandbox.window.horizonLengthUnit='original';assert.equal(sandbox.dimension({slot:'TireWidthFront',details:'395 мм'}),'395 mm');assert.equal(sandbox.dimension({slot:'Brakes',details:'395 мм'}),'395 мм');sandbox.i18n.setLanguage('ru');assert.equal(sandbox.dimension({slot:'TireWidthFront',details:'395 мм'}),'395 мм');sandbox.i18n.setLanguage('en');
+sandbox.window.horizonLengthUnit='in';assert.equal(sandbox.dimension({slot:'TireWidthFront',details:'localized text',lengthMillimeters:254}),'10 in');assert.equal(sandbox.dimension({slot:'Brakes',details:'other',lengthMillimeters:254}),'other');assert.equal(sandbox.dimension({slot:'TireWidthFront',details:'254 мм',lengthMillimeters:-1}),'10 in');
+sandbox.show({...instance,upgrades:[{slot:'TireWidthFront',name:'Test',lengthMillimeters:254}]});assert.match(elements['car-dialog-content'].innerHTML,/10 in/);
+sandbox.i18n.setLanguage('de');const keyed={slot:'Brakes',partId:7,name:'Тормоза',nameEnglish:'Brakes',nameKey:'_&123',category:'Шасси',categoryEnglish:'Platform',categoryKey:'_&456'};const before=JSON.stringify(keyed);sandbox.show({...instance,upgrades:[keyed]});assert.match(elements['car-dialog-content'].innerHTML,/Rennbremsen &lt;test&gt;/);assert.match(elements['car-dialog-content'].innerHTML,/Fahrwerk/);assert.equal(JSON.stringify(keyed),before);
+sandbox.show({...instance,upgrades:[{...keyed,nameKey:'_&999',categoryKey:'_&998'}]});assert.match(elements['car-dialog-content'].innerHTML,/Brakes/);assert.match(elements['car-dialog-content'].innerHTML,/Platform/);
+console.log('Upgrade details: RU/EN metadata, legacy fallback, grouped identity and icon indexes passed.');

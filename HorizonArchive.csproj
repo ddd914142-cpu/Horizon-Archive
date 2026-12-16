@@ -1,0 +1,38 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <DefaultItemExcludes>$(DefaultItemExcludes);artifacts\**</DefaultItemExcludes>
+    <UseWPF>true</UseWPF>
+    <UseWindowsForms>true</UseWindowsForms>
+    <ApplicationIcon>Assets\HorizonArchive.ico</ApplicationIcon>
+    <Version>1.0.0-rc.13-dev</Version>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Using Remove="System.Windows.Forms" />
+    <Using Remove="System.Drawing" />
+    <Resource Include="Assets\HorizonArchive.ico" />
+    <Resource Include="Assets\HorizonArchive.png" />
+    <Content Include="Assets\Examples\*" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+    <Content Include="Data\cars.public.json" Link="Data\cars.json" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+    <EmbeddedResource Include="WebUI\locales\*.json" LogicalName="HorizonArchive.WebUI.locales.%(Filename)%(Extension)" WithCulture="false" />
+    <Content Include="WebUI\**\*" CopyToOutputDirectory="PreserveNewest" />
+    <Compile Remove="ThirdParty\**\*.cs" />
+    <Compile Remove="tools\**\*.cs" />
+    <ProjectReference Include="ThirdParty\ForzaCryptoTool.Core\ForzaCryptoTool.Core.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="BCnEncoder.Net" Version="2.3.0" />
+    <PackageReference Include="HtmlAgilityPack" Version="1.13.1" />
+    <PackageReference Include="Microsoft.Web.WebView2" Version="1.0.4370.26" />
+    <PackageReference Include="Rh.MessageFormat.CldrData" Version="1.2.0" />
+    <PackageReference Include="SkiaSharp" Version="2.88.9" />
+  </ItemGroup>
+
+</Project>
+

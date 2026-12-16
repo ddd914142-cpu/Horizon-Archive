@@ -1,0 +1,68 @@
+<Window x:Class="HorizonArchive.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Horizon Archive — разработка 0.1.0" Height="780" Width="1280" MinWidth="800" MinHeight="500"
+        Background="#101311" Foreground="#EEF2ED" FontFamily="Segoe UI" FontSize="14">
+    <DockPanel Margin="16">
+        <Border DockPanel.Dock="Top" Background="#1B231F" CornerRadius="8" Padding="18" Margin="0,0,0,18">
+            <DockPanel><TextBlock Text="HORIZON ARCHIVE" Foreground="#D4FF4F" FontWeight="Bold" FontSize="19"/>
+                <TextBlock DockPanel.Dock="Right" Text="0.1.0-dev · ранняя версия" Foreground="#A1AAA3" HorizontalAlignment="Right"/></DockPanel>
+        </Border>
+        <TabControl><TabItem Header="Каталог"><DockPanel Margin="12">
+            <WrapPanel DockPanel.Dock="Top" Margin="0,0,0,12">
+                <TextBlock x:Name="CountText" FontSize="16" FontWeight="SemiBold" Margin="0,4,20,0"/>
+                <Button Content="Импорт отметок JSON…" Padding="9,4" Margin="0,0,8,0" Click="ImportProgressClicked"/>
+                <Button Content="Экспорт отметок JSON…" Padding="9,4" Click="ExportProgressClicked"/>
+            </WrapPanel>
+            <WrapPanel DockPanel.Dock="Top" Margin="0,0,0,12">
+                <TextBox x:Name="SearchBox" Width="245" Padding="8" Margin="0,0,8,0" ToolTip="Поиск по названию или марке" TextChanged="FiltersChanged"/>
+                <ComboBox x:Name="MakeFilter" SelectionChanged="FiltersChanged"/>
+                <ComboBox x:Name="ClassFilter" SelectionChanged="FiltersChanged"/>
+                <ComboBox x:Name="TypeFilter" SelectionChanged="FiltersChanged"/>
+                <ComboBox x:Name="CountryFilter" SelectionChanged="FiltersChanged"/>
+                <ComboBox x:Name="YearFilter" SelectionChanged="FiltersChanged"/>
+            </WrapPanel>
+            <DataGrid x:Name="CarsGrid" AutoGenerateColumns="False" CanUserAddRows="False"
+                      EnableRowVirtualization="True" VirtualizingPanel.IsVirtualizing="True" RowHeight="34"
+                      AlternationCount="2">
+                <DataGrid.Columns>
+                    <DataGridCheckBoxColumn Header="Есть" Binding="{Binding Owned, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" Width="55"/>
+                    <DataGridTextColumn IsReadOnly="True" Header="Год" Binding="{Binding Year}" Width="75"/>
+                    <DataGridTextColumn IsReadOnly="True" Header="Марка" Binding="{Binding Make}" Width="160"/>
+                    <DataGridTextColumn IsReadOnly="True" Header="Автомобиль" Binding="{Binding Model}" Width="2*"/>
+                    <DataGridTextColumn IsReadOnly="True" Header="Тип" Binding="{Binding Type}" Width="*"/>
+                    <DataGridTemplateColumn IsReadOnly="True" Header="Класс" SortMemberPath="Class" CellTemplate="{StaticResource ClassBadge}" Width="75"/>
+                    <DataGridTextColumn IsReadOnly="True" Header="PI" Binding="{Binding Pi}" Width="75"/>
+                    <DataGridTextColumn IsReadOnly="True" Header="Получение" Binding="{Binding Collection}" Width="*"/>
+                </DataGrid.Columns>
+            </DataGrid>
+        </DockPanel></TabItem>
+        <TabItem Header="Мой гараж"><DockPanel Margin="12">
+            <StackPanel DockPanel.Dock="Top" Margin="0,0,0,12">
+                <WrapPanel>
+                    <Button Background="#D2FF43" Foreground="#142017" FontWeight="Bold" x:Name="FindGarageButton" Content="Найти сохранение" Padding="12,7" Margin="0,0,8,0" Click="FindGarageClicked"/>
+                    <Button x:Name="ChooseGarageButton" Content="Выбрать файл…" Padding="12,7" Margin="0,0,8,0" Click="ChooseGarageClicked"/>
+                    <TextBox x:Name="GarageSearch" Width="220" Padding="8" ToolTip="Поиск по названию" TextChanged="GarageSearchChanged"/>
+                </WrapPanel>
+                <TextBlock x:Name="GarageStatus" Text="Импортируй сохранение, чтобы увидеть свой гараж." Margin="0,10,0,0" TextWrapping="Wrap"/>
+            </StackPanel>
+            <Grid>
+                <Grid.ColumnDefinitions><ColumnDefinition Width="2*"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+                <DataGrid x:Name="GarageGrid" Grid.Column="0" AutoGenerateColumns="False" IsReadOnly="True" CanUserAddRows="False"
+                          EnableRowVirtualization="True" AlternationCount="2" RowHeight="34" SelectionChanged="GarageSelectionChanged" PreviewMouseLeftButtonUp="GarageRowClicked" Margin="0,0,12,0">
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Header="Год" Binding="{Binding Year}" Width="65"/>
+                        <DataGridTextColumn Header="Автомобиль" Binding="{Binding DisplayName}" Width="*"/>
+                        <DataGridTemplateColumn Header="Класс" SortMemberPath="Class" CellTemplate="{StaticResource ClassBadge}" Width="65"/>
+                        <DataGridTextColumn Header="PI ≈" Binding="{Binding Pi}" Width="65"/>
+                    </DataGrid.Columns>
+                </DataGrid>
+                <DockPanel Grid.Column="1">
+                    <Image x:Name="CarPreview" DockPanel.Dock="Top" Height="160" Stretch="Uniform" Margin="0,0,0,12"/><TextBlock DockPanel.Dock="Top" Text="Установленные улучшения" FontSize="16" FontWeight="Bold" Margin="0,0,0,10"/>
+                    <TextBlock DockPanel.Dock="Bottom" Text="PI рассчитан приблизительно. Показаны распознанные нештатные детали выбранного экземпляра." TextWrapping="Wrap" Margin="0,10,0,0"/>
+                    <ListBox x:Name="GarageUpgrades" DisplayMemberPath="Display"/>
+                </DockPanel>
+            </Grid>
+        </DockPanel></TabItem></TabControl>
+    </DockPanel>
+</Window>

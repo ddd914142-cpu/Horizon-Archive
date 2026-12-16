@@ -1,0 +1,11 @@
+const assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm');
+const app=fs.readFileSync('WebUI/js/app.js','utf8'),bridge=fs.readFileSync('WebUI/js/bridge.js','utf8');
+const fn=app.match(/function setTab\(tab,remember=true\)\{[^\n]+/)[0];
+const initial=bridge.match(/\{const settings=window\.HA_INITIAL\.settings \|\| \{\};setTab\([^\n]+/)[0];
+const messages=[], sandbox={currentTab:'catalog',currentView:'table',viewByTab:{catalog:'table',garage:'cards'},window:{HA_INITIAL:{settings:{startupTab:'last',lastTab:'garage'}},chrome:{webview:{postMessage:m=>messages.push(m)}}},document:{querySelectorAll:()=>[]},render(){}};
+vm.createContext(sandbox);vm.runInContext(fn+'\n'+initial,sandbox);
+assert.equal(sandbox.currentTab,'garage');assert.equal(sandbox.currentView,'cards');assert.equal(messages.length,0);
+vm.runInContext("setTab('stats');setTab('stats');setTab('bad')",sandbox);
+assert.equal(sandbox.currentTab,'stats');assert.equal(messages.length,1);assert.equal(messages[0].value,'stats');
+sandbox.window.HA_INITIAL.settings={startupTab:'catalog',lastTab:'stats'};vm.runInContext(initial,sandbox);assert.equal(sandbox.currentTab,'catalog');assert.equal(sandbox.currentView,'table');assert.equal(messages.length,1);
+console.log('Last tab startup and switch persistence messages: OK');

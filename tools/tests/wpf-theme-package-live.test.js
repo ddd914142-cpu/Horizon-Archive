@@ -1,0 +1,28 @@
+// One isolated application, real theme package save/open dialogs and media installation.
+const fs=require('node:fs'),path=require('node:path'),os=require('node:os'),net=require('node:net'),crypto=require('node:crypto'),{spawn,execFileSync}=require('node:child_process');
+const root=path.resolve(__dirname,'../..'),exe=process.env.HORIZON_ARCHIVE_TEST_EXE||path.join(root,'bin/Release/net10.0-windows/HorizonArchive.exe'),tmp=fs.mkdtempSync(path.join(os.tmpdir(),'ha-theme-package-live-')),sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const data=path.join(tmp,'data'),assets=path.join(data,'background-assets'),id='6ba7b810-9dad-11d1-80b4-00c04fd430c8',theme='951feedd-271e-4e5e-8ee8-d432573f4775',media=path.join(assets,id.replaceAll('-','')+'.png'),target=path.join(tmp,'fixture.hatheme');fs.mkdirSync(assets,{recursive:true});
+fs.writeFileSync(media,Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+/lOUAAAAASUVORK5CYII=','base64'));fs.truncateSync(media,65*1024*1024);
+fs.writeFileSync(path.join(data,'backgrounds.json'),JSON.stringify({Version:1,Items:[{Id:id,Name:'fixture.png',Extension:'.png'}]}));
+fs.writeFileSync(path.join(data,'custom-themes.json'),JSON.stringify({Version:1,Themes:[{Id:theme,Name:'Test theme',BasePreset:'horizon',Overrides:{'base.accent':'#123456'},BackgroundId:id,Appearance:{Fit:'contain'}}]}));
+fs.writeFileSync(path.join(data,'settings.json'),JSON.stringify({SchemaVersion:1,Language:'ru',AutoBackupEnabled:false,AutoUpdateCatalog:'off'}));
+async function until(fn,message){for(let i=0;i<120;i++){try{if(await fn())return}catch{}await sleep(200)}throw Error(message)}
+async function main(){let app,ws;try{
+ const port=await new Promise((resolve,reject)=>{const s=net.createServer();s.once('error',reject);s.listen(0,'127.0.0.1',()=>{const p=s.address().port;s.close(()=>resolve(p))})});
+ app=spawn(exe,[],{env:{...process.env,HORIZON_ARCHIVE_DATA_DIR:data,WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS:`--remote-debugging-port=${port} --remote-allow-origins=*`},stdio:'ignore'});let page;
+ await until(async()=>{if(app.exitCode!==null)throw Error('Application exited');const all=await(await fetch(`http://127.0.0.1:${port}/json`)).json();page=all.find(p=>p.type==='page'&&p.webSocketDebuggerUrl&&p.url.includes('horizon-archive.localhost'));return !!page},'WebView unavailable');
+ ws=new WebSocket(page.webSocketDebuggerUrl);await new Promise((resolve,reject)=>{ws.onopen=resolve;ws.onerror=reject});let n=0;const waiting=new Map();ws.onmessage=e=>{const m=JSON.parse(e.data);if(waiting.has(m.id)){const x=waiting.get(m.id);waiting.delete(m.id);m.error?x.reject(Error(m.error.message)):x.resolve(m.result)}};
+ const evaluate=expression=>new Promise((resolve,reject)=>{const i=++n;waiting.set(i,{resolve:r=>r.exceptionDetails?reject(Error(JSON.stringify(r.exceptionDetails))):resolve(r.result.value),reject});ws.send(JSON.stringify({id:i,method:'Runtime.evaluate',params:{expression,returnByValue:true}}))});
+ await until(()=>evaluate("document.readyState==='complete' && typeof render==='function' && document.querySelectorAll('#custom-theme-list .custom-theme-card').length===1"),'Theme UI unavailable');
+ await evaluate("document.querySelector('#settings-open').click();document.querySelector('[data-settings-section=appearance]').click();document.querySelector('[data-appearance-section=custom]').click();document.querySelector('.custom-theme-card summary').click();[...document.querySelectorAll('#custom-theme-list button')].find(x=>x.textContent===HorizonI18n.text('settings.packageExport')).click();document.querySelector('.appearance-prompt .primary').click()");
+ const file=async()=>until(()=>{try{execFileSync(process.env.HA_TEST_PYTHON||'python',[path.join(__dirname,'inspect-backup-dialog.py'),String(app.pid),target,'submit'],{timeout:10000,stdio:'ignore',windowsHide:true});return true}catch{return false}},'File picker unavailable');
+ await file();await until(()=>fs.existsSync(target)&&fs.statSync(target).size>65*1024*1024,'Package was not saved');await until(()=>evaluate("!document.querySelector('#custom-theme-import').disabled"),'Export not finished');
+ await evaluate("document.querySelector('#custom-theme-import').click()");await file();
+ await until(()=>{try{execFileSync('powershell',['-NoProfile','-ExecutionPolicy','Bypass','-File',path.join(__dirname,'invoke-backup-dialog.ps1'),'-TargetPid',String(app.pid),'-ButtonText','Продолжить'],{timeout:7000,stdio:'ignore',windowsHide:true});return true}catch{return false}},'Import confirmation unavailable');
+ await until(()=>JSON.parse(fs.readFileSync(path.join(data,'custom-themes.json'),'utf8')).Themes.length===2,'Imported theme missing');
+ const library=JSON.parse(fs.readFileSync(path.join(data,'custom-themes.json'),'utf8')), imported=library.Themes.find(x=>x.Id!==theme),stored=path.join(assets,imported.BackgroundId.replaceAll('-','')+'.png');
+ if(!fs.existsSync(stored)||fs.statSync(stored).size!==65*1024*1024||imported.Overrides['base.accent']!=='#123456'||imported.Appearance.Fit!=='contain')throw Error('Imported theme mismatch');
+ const digest=file=>new Promise((resolve,reject)=>{const h=crypto.createHash('sha256');fs.createReadStream(file).on('data',x=>h.update(x)).on('end',()=>resolve(h.digest('hex'))).on('error',reject)});if(await digest(media)!==await digest(stored))throw Error('Imported background differs');
+ console.log('Native dialogs: exported and imported theme with 65 MiB background; SHA-256 matched.');
+ }finally{ws?.close();if(app&&app.exitCode===null){app.kill();await Promise.race([new Promise(r=>app.once('exit',r)),sleep(5000)])}console.log('Test process closed; isolated profile:',tmp)} }
+main().catch(e=>{console.error(e);process.exitCode=1});
