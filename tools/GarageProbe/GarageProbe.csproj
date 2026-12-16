@@ -56,7 +56,7 @@
     <Compile Include="GameLocalization.cs" />
     <Compile Include="../../GarageMetadata.cs" Link="GarageMetadata.cs" />
     <Compile Include="Program.cs" />
-    <Content Include="../../Data/cars.json" Link="Data/cars.json" CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="../../Data/cars.public.json" Link="Data/cars.json" CopyToOutputDirectory="PreserveNewest" />
     <ProjectReference Include="../../ThirdParty/ForzaCryptoTool.Core/ForzaCryptoTool.Core.csproj" />
     <PackageReference Include="SkiaSharp" Version="2.88.9" />
     <PackageReference Include="HtmlAgilityPack" Version="1.13.1" />
