@@ -1,6 +1,6 @@
 # Horizon Archive — запуск
 
-Кандидат в релиз для Windows x64. Распакуйте весь ZIP в отдельную папку и запустите `HorizonArchive.exe`. Не запускайте EXE прямо из архива и не отделяйте его от остальных файлов.
+Приложение для Windows x64. Распакуйте весь ZIP в отдельную папку и запустите `HorizonArchive.exe`. Не запускайте EXE прямо из архива и не отделяйте его от остальных файлов.
 
 Папка `app` содержит приложение и его служебные файлы; она должна оставаться рядом с `HorizonArchive.exe`.
 
@@ -37,7 +37,7 @@ Horizon Archive — неофициальное приложение, не свя
 
 ## English user guide
 
-Horizon Archive is an unofficial application for browsing the Forza Horizon 6 catalogue and your garage, comparing cars and tracking a collection. It is not affiliated with or endorsed by Microsoft or the game developers. This release candidate has not yet been verified on a clean Windows installation.
+Horizon Archive is an unofficial application for browsing the Forza Horizon 6 catalogue and your garage, comparing cars and tracking a collection. It is not affiliated with or endorsed by Microsoft or the game developers. This version has not yet been verified on a clean Windows installation.
 
 ### Requirements and installation
 
