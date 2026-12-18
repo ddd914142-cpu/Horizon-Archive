@@ -1,59 +1,107 @@
 # Horizon Archive
 
-Неофициальное приложение для Windows, которое помогает изучать каталог автомобилей Forza Horizon 6 и вести личную коллекцию. [English](#english)
+An unofficial Windows companion for the **Forza Horizon 6** car catalogue and your personal garage. Browse the car list, track your collection, inspect imported garage entries and compare their available ratings in one place.
 
-> Проект готовится к первому выпуску. Данные и права на некоторые сторонние материалы ещё проверяются; актуальные ограничения описаны в [проверке лицензий](RELEASE-LICENSING-REVIEW.md).
+[Download the latest release](https://github.com/ddd914142-cpu/Horizon-Archive/releases/latest) · [User guide](USER-README.md#english-user-guide) · [Build from source](BUILD.md) · [Русский](#русский)
 
-## Возможности
+## What you can do
 
-- Каталог с поиском, фильтрами, таблицей и карточками; отметки полученных моделей и обновление каталога через интернет.
-- Импорт доступного сохранения игры, отдельный гараж с повторяющимися экземплярами, характеристиками и распознанными улучшениями. Сохранение читается локально.
-- Сравнение автомобилей и диаграммы характеристик; статистика каталога, коллекции и отдельных экземпляров гаража.
-- Языки интерфейса, настройки таблиц и оформления, пользовательские темы и фоновые изображения или видео.
-- Резервное копирование и восстановление данных приложения, журнал ошибок.
+### Explore the catalogue
 
-## Установка и запуск
+- Search by name and filter by manufacturer, class, country, type, year, availability and acquisition method.
+- Switch between a table and car cards, adjust the number of cards per row, sort entries and choose table columns.
+- Mark models as owned, find missing cars and update the catalogue online. The saved catalogue is available offline.
 
-Нужны Windows x64 и [Microsoft Edge WebView2 Runtime](https://developer.microsoft.com/microsoft-edge/webview2/). Основной архив **self-contained** включает .NET; для более компактного **framework-dependent** отдельно установите [.NET 10 Desktop Runtime для Windows x64](https://dotnet.microsoft.com/download/dotnet/10.0).
+### Manage your garage
 
-Распакуйте архив целиком в отдельную папку и запустите `HorizonArchive.exe`. Папка `app` должна находиться рядом с ним. Для импорта гаража нужны доступное сохранение и данные установленной игры. Данные приложения хранятся отдельно в `%LOCALAPPDATA%\HorizonArchive`; перед обновлением создайте резервную копию. Подробности и устранение неполадок — в [инструкции пользователя](USER-README.md).
+- Find a supported local save or select a `C_ProfileData` file manually; select a profile when more than one is found.
+- View individual garage entries, including duplicate cars, available ratings, recognised upgrades and previews. Imported save data is read locally.
+- Open a car for its details and compare available ratings for 2–10 garage entries. The comparison chart lets you highlight entries, change contour visibility and select a reference car.
 
-## Ограничения
+### Follow your collection
 
-PI автомобилей в гараже может вычисляться приблизительно; некоторые изображения и сведения об улучшениях могут отсутствовать. Доступность сохранения зависит от установки игры. Интернет нужен для обновления каталога; сохранённый каталог доступен локально. Журналы находятся в `%LOCALAPPDATA%\HorizonArchive\logs`; перед отправкой кому-либо проверьте их содержимое.
+View statistics for the catalogue, your collection and garage, including breakdowns by class, manufacturer, type, year and acquisition method. Export the current list or garage entries as CSV; garage entries can also be exported as JSON.
 
-## Разработка и лицензии
+### Make it yours
 
-Для сборки нужны .NET SDK 10, Windows и зависимости из NuGet. Сборка архива также требует Visual C++ Build Tools и Windows SDK. Команды приведены в [BUILD.md](BUILD.md). Оригинальный код проекта распространяется на условиях [GPL-3.0-only](LICENSE); сторонние компоненты сохраняют собственные условия и уведомления. Отдельные вопросы происхождения материалов остаются открытыми: см. [LICENSE-NOTICE.md](LICENSE-NOTICE.md) и [RELEASE-LICENSING-REVIEW.md](RELEASE-LICENSING-REVIEW.md).
+Change the interface language, scale, table layout, theme and backgrounds. The appearance settings support custom themes and image, GIF or video backgrounds. Use the data menu to back up and restore application data.
 
-Horizon Archive не связан с Microsoft или разработчиками Forza и не является их официальным продуктом.
+## Download and install
 
-## English
+1. Open [Releases](https://github.com/ddd914142-cpu/Horizon-Archive/releases/latest) and download the Windows x64 ZIP that suits you:
+   - **Self-contained** — recommended for most users; includes .NET.
+   - **Framework-dependent** — smaller download; requires [.NET 10 Desktop Runtime for Windows x64](https://dotnet.microsoft.com/en-us/download/dotnet/10.0).
+2. Install [Microsoft Edge WebView2 Runtime](https://developer.microsoft.com/microsoft-edge/webview2/) if it is not already available. Both variants require it.
+3. Extract the **entire** ZIP to a folder and run `HorizonArchive.exe`. Keep the `app` folder next to the executable; do not run the application directly from the archive.
 
-Horizon Archive is an unofficial Windows application for exploring the Forza Horizon 6 car catalogue and tracking a personal collection.
+To import a garage, the game data and a supported save must be accessible on the PC. You can choose the game folder or import a save manually from the data menu if automatic discovery does not find it.
 
-> The project is being prepared for its first release. The provenance and distribution rights of some third-party material are still under review; see the [licensing review](RELEASE-LICENSING-REVIEW.md).
+## Your data and known limitations
 
-### Features
+- Application data is stored separately from the executable in `%LOCALAPPDATA%\HorizonArchive`. Create a backup from the data menu before updating or transferring data.
+- Garage PI may be approximate. Some upgrade names, ratings or previews may be unavailable, depending on the save and game data.
+- An internet connection is needed to update the catalogue. Save availability depends on the game installation and profile.
+- Logs are stored in `%LOCALAPPDATA%\HorizonArchive\logs`. Review logs and other files for personal information before sharing them.
+- Version 1.0.0 was not tested on a clean Windows installation or in a real environment without WebView2. See the [user guide](USER-README.md#english-user-guide) for troubleshooting.
 
-- Search and filter the catalogue in table or card view, mark owned models, and update the catalogue online.
-- Import an accessible game save into a separate garage with duplicate instances, ratings and recognized upgrades. Save data is read locally.
-- Compare cars and their ratings; view catalogue, collection and individual garage statistics.
-- Customize interface language, tables, appearance, themes and image or video backgrounds.
-- Back up and restore application data and inspect error logs.
+## Building and licensing
 
-### Installation
+Building requires Windows, .NET SDK 10 and the configured NuGet dependencies. Packaging also requires Visual C++ Build Tools and the Windows SDK; see [BUILD.md](BUILD.md).
 
-Windows x64 and [Microsoft Edge WebView2 Runtime](https://developer.microsoft.com/microsoft-edge/webview2/) are required. The recommended **self-contained** archive includes .NET; the smaller **framework-dependent** archive requires [.NET 10 Desktop Runtime for Windows x64](https://dotnet.microsoft.com/download/dotnet/10.0).
+Original Horizon Archive code is licensed under [GPL-3.0-only](LICENSE). Third-party components retain their own notices and terms. The provenance and distribution rights of some included materials remain unresolved; see [LICENSE-NOTICE.md](LICENSE-NOTICE.md) and [RELEASE-LICENSING-REVIEW.md](RELEASE-LICENSING-REVIEW.md).
 
-Extract the entire archive into its own folder and run `HorizonArchive.exe`. Keep the `app` folder beside it. Garage import requires an accessible save and installed game data. Application data is stored separately in `%LOCALAPPDATA%\HorizonArchive`; create a backup before updating. See the [user guide](USER-README.md) for details and troubleshooting.
+Horizon Archive is an unofficial project and is not affiliated with or endorsed by Microsoft or the developers of Forza.
 
-### Limitations
+---
 
-Garage PI may be approximate; some images and upgrade details may be unavailable. Save availability depends on the game installation. Internet access is needed to update the catalogue; the stored catalogue is available offline. Logs are stored in `%LOCALAPPDATA%\HorizonArchive\logs`; review them before sharing.
+## Русский
 
-### Development and licensing
+Horizon Archive — неофициальное приложение для Windows, которое помогает изучать каталог автомобилей **Forza Horizon 6** и вести личный гараж. Оно объединяет список машин, отметки коллекции, импорт гаража и сравнение доступных характеристик.
 
-Building requires Windows, .NET SDK 10 and NuGet dependencies. Packaging also requires Visual C++ Build Tools and the Windows SDK; see [BUILD.md](BUILD.md). Original project code is licensed under [GPL-3.0-only](LICENSE); third-party components retain their own licenses and notices. Some provenance questions remain unresolved: see [LICENSE-NOTICE.md](LICENSE-NOTICE.md) and [RELEASE-LICENSING-REVIEW.md](RELEASE-LICENSING-REVIEW.md).
+[Скачать последнюю версию](https://github.com/ddd914142-cpu/Horizon-Archive/releases/latest) · [Руководство пользователя](USER-README.md) · [Сборка из исходников](BUILD.md) · [English](#horizon-archive)
 
-Horizon Archive is not affiliated with or endorsed by Microsoft or the developers of Forza.
+### Каталог
+
+- Ищите автомобили и фильтруйте их по марке, классу, стране, типу, году, наличию и способу получения.
+- Переключайтесь между таблицей и карточками, настраивайте число карточек в ряду, сортировку и столбцы таблицы.
+- Отмечайте полученные модели, находите недостающие и обновляйте каталог через интернет. Сохранённый каталог доступен без подключения.
+
+### Личный гараж
+
+- Найдите поддерживаемое локальное сохранение автоматически или выберите файл `C_ProfileData` вручную; при наличии нескольких профилей выберите нужный.
+- Просматривайте отдельные экземпляры, включая повторяющиеся машины, доступные характеристики, распознанные улучшения и превью. Импортируемое сохранение читается локально.
+- Открывайте подробности машины и сравнивайте доступные характеристики 2–10 экземпляров. На диаграмме можно выделить машину, скрыть отдельные контуры и выбрать эталон.
+
+### Коллекция и статистика
+
+Статистика показывает данные каталога, коллекции и гаража, в том числе распределение по классам, маркам, типам, годам и способам получения. Текущий список и экземпляры гаража можно экспортировать в CSV; для экземпляров доступен также JSON.
+
+### Настройки и данные
+
+Меняйте язык интерфейса, масштаб, столбцы таблицы, тему и фон. Доступны пользовательские темы и фоны в виде изображений, GIF и видео. Через меню «Данные» можно создать и восстановить резервную копию.
+
+### Установка и запуск
+
+1. Откройте [страницу релизов](https://github.com/ddd914142-cpu/Horizon-Archive/releases/latest) и скачайте архив для Windows x64:
+   - **Self-contained** — рекомендуется большинству пользователей; .NET уже включён.
+   - **Framework-dependent** — занимает меньше места, но требует [.NET 10 Desktop Runtime для Windows x64](https://dotnet.microsoft.com/ru-ru/download/dotnet/10.0).
+2. При необходимости установите [Microsoft Edge WebView2 Runtime](https://developer.microsoft.com/microsoft-edge/webview2/) — он нужен обоим вариантам.
+3. Распакуйте архив **целиком** и запустите `HorizonArchive.exe`. Папка `app` должна находиться рядом с программой; не запускайте EXE прямо из архива.
+
+Для импорта гаража нужны доступные на компьютере данные игры и поддерживаемое сохранение. Если автоматический поиск ничего не нашёл, укажите папку игры или импортируйте сохранение вручную через меню «Данные».
+
+### Хранение данных и ограничения
+
+- Данные приложения хранятся отдельно от программы, в `%LOCALAPPDATA%\HorizonArchive`. Перед обновлением или переносом создайте резервную копию через меню «Данные».
+- PI машин в гараже может вычисляться приблизительно. Некоторые названия улучшений, характеристики или превью могут отсутствовать в зависимости от сохранения и данных игры.
+- Для обновления каталога нужен интернет. Доступность сохранения зависит от установки игры и профиля.
+- Журналы находятся в `%LOCALAPPDATA%\HorizonArchive\logs`. Перед отправкой кому-либо проверьте журналы и другие файлы на наличие личных данных.
+- Версия 1.0.0 не проверялась на чистой Windows и при реальном отсутствии WebView2. Подробности и устранение неполадок — в [руководстве пользователя](USER-README.md).
+
+### Сборка и лицензии
+
+Для сборки нужны Windows, .NET SDK 10 и зависимости NuGet. Для упаковки также требуются Visual C++ Build Tools и Windows SDK; команды приведены в [BUILD.md](BUILD.md).
+
+Оригинальный код Horizon Archive распространяется на условиях [GPL-3.0-only](LICENSE); сторонние компоненты сохраняют собственные условия и уведомления. Происхождение и права на некоторые включённые материалы остаются неустановленными: см. [LICENSE-NOTICE.md](LICENSE-NOTICE.md) и [RELEASE-LICENSING-REVIEW.md](RELEASE-LICENSING-REVIEW.md).
+
+Horizon Archive — неофициальный проект, не связанный с Microsoft или разработчиками Forza и не являющийся их официальным продуктом.
