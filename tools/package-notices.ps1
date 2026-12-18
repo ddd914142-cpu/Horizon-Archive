@@ -70,12 +70,14 @@ New-Item -ItemType Directory -Path $third -Force | Out-Null
 Get-ChildItem -LiteralPath $project -File | Where-Object { $_.Extension -in @('.cs','.csproj','.xaml') -or $_.Name -eq 'NuGet.Config' } | ForEach-Object { Copy-Item -LiteralPath $_.FullName -Destination $source }
 Get-ChildItem -LiteralPath (Join-Path $project 'ThirdParty\ForzaCryptoTool.Core') -File | Where-Object { $_.Extension -in @('.cs','.csproj','.bin') } | ForEach-Object { Copy-Item -LiteralPath $_.FullName -Destination $third }
 Copy-Item -LiteralPath (Join-Path $project 'WebUI') -Destination $source -Recurse
-Copy-Item -LiteralPath (Join-Path $project 'LOCALIZATION.md') -Destination $source
+Copy-Item -LiteralPath (Join-Path $project 'src') -Destination $source -Recurse
+Copy-Item -LiteralPath (Join-Path $project 'docs') -Destination $source -Recurse
+Copy-Item -LiteralPath (Join-Path $project 'docs\LOCALIZATION.md') -Destination (Join-Path $source 'docs')
 Copy-Item -LiteralPath (Join-Path $project 'README.md') -Destination $source
-Copy-Item -LiteralPath (Join-Path $project 'USER-README.md') -Destination $source
+Copy-Item -LiteralPath (Join-Path $project 'docs\USER-README.md') -Destination (Join-Path $source 'docs')
 Copy-Item -LiteralPath (Join-Path $project 'LICENSE') -Destination $source
-Copy-Item -LiteralPath (Join-Path $project 'LICENSE-NOTICE.md') -Destination $source
-Copy-Item -LiteralPath (Join-Path $project 'RELEASE-LICENSING-REVIEW.md') -Destination $source
+Copy-Item -LiteralPath (Join-Path $project 'docs\LICENSE-NOTICE.md') -Destination (Join-Path $source 'docs')
+Copy-Item -LiteralPath (Join-Path $project 'docs\RELEASE-LICENSING-REVIEW.md') -Destination (Join-Path $source 'docs')
 $sourceTools = Join-Path $source 'tools'; New-Item -ItemType Directory -Path $sourceTools -Force | Out-Null
 foreach ($scriptName in @('publish-win-x64.ps1', 'package-notices.ps1')) {
     Copy-Item -LiteralPath (Join-Path $PSScriptRoot $scriptName) -Destination $sourceTools
@@ -87,8 +89,8 @@ $probeOutput = Join-Path $sourceTools 'GarageProbe'; New-Item -ItemType Director
 Get-ChildItem -LiteralPath (Join-Path $PSScriptRoot 'GarageProbe') -File | Where-Object { $_.Extension -in @('.cs','.csproj') } | ForEach-Object { Copy-Item -LiteralPath $_.FullName -Destination $probeOutput }
 [xml]$sourceMetadata = Get-Content -LiteralPath (Join-Path $project 'HorizonArchive.csproj') -Raw
 $sourceVersion = [string]$sourceMetadata.Project.PropertyGroup.Version | Select-Object -First 1
-$releaseNotes = Join-Path $project "RELEASE-$sourceVersion.md"
-if (Test-Path -LiteralPath $releaseNotes -PathType Leaf) { Copy-Item -LiteralPath $releaseNotes -Destination $source }
+$releaseNotes = Join-Path $project "docs\releases\RELEASE-$sourceVersion.md"
+if (Test-Path -LiteralPath $releaseNotes -PathType Leaf) { Copy-Item -LiteralPath $releaseNotes -Destination (Join-Path $source 'docs\releases') }
 $sourceData = Join-Path $source 'Data'; New-Item -ItemType Directory -Path $sourceData -Force | Out-Null
 Copy-Item -LiteralPath (Join-Path $project 'Assets') -Destination $source -Recurse
 Copy-Item -LiteralPath (Join-Path $project 'Data\cars.public.json') -Destination $sourceData
@@ -115,4 +117,4 @@ $buildInstructions = @(
     'The game installation and player save are not included. The runtime catalog is Data/cars.public.json.',
     'Third-party notices are in ../licenses/ and ThirdParty/.'
 )
-Set-Content -LiteralPath (Join-Path $source 'BUILD.md') -Value $buildInstructions -Encoding utf8
+Set-Content -LiteralPath (Join-Path $source 'docs\BUILD.md') -Value $buildInstructions -Encoding utf8

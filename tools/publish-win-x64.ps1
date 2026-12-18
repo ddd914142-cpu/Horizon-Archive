@@ -35,11 +35,11 @@ $command = '""{0}" "{1}" "{2}" "{3}""' -f $launcherScript, $vcvars, $launcherBui
 $buildProcess = Start-Process -FilePath $env:ComSpec -ArgumentList @('/d', '/s', '/c', $command) -WorkingDirectory $project -WindowStyle Hidden -PassThru
 $buildProcess.WaitForExit()
 if ($buildProcess.ExitCode -ne 0 -or -not (Test-Path -LiteralPath $launcherOutput -PathType Leaf)) { throw 'Native launcher build failed.' }
-Copy-Item -LiteralPath (Join-Path $project 'USER-README.md') -Destination (Join-Path $output 'README.md')
+Copy-Item -LiteralPath (Join-Path $project 'docs\USER-README.md') -Destination (Join-Path $output 'README.md')
 Copy-Item -LiteralPath (Join-Path $project 'LICENSE') -Destination (Join-Path $output 'LICENSE')
-Copy-Item -LiteralPath (Join-Path $project 'LICENSE-NOTICE.md') -Destination (Join-Path $output 'LICENSE-NOTICE.md')
-Copy-Item -LiteralPath (Join-Path $project 'RELEASE-LICENSING-REVIEW.md') -Destination (Join-Path $output 'RELEASE-LICENSING-REVIEW.md')
-$notes = Join-Path $project "RELEASE-$version.md"
+Copy-Item -LiteralPath (Join-Path $project 'docs\LICENSE-NOTICE.md') -Destination (Join-Path $output 'LICENSE-NOTICE.md')
+Copy-Item -LiteralPath (Join-Path $project 'docs\RELEASE-LICENSING-REVIEW.md') -Destination (Join-Path $output 'RELEASE-LICENSING-REVIEW.md')
+$notes = Join-Path $project "docs\releases\RELEASE-$version.md"
 if (Test-Path -LiteralPath $notes) { Copy-Item -LiteralPath $notes -Destination (Join-Path $output "RELEASE-$version.md") }
 Compress-Archive -Path (Join-Path $output '*') -DestinationPath $archive
 Write-Host "Published: $output"

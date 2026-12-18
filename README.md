@@ -2,7 +2,7 @@
 
 An unofficial Windows companion for the **Forza Horizon 6** car catalogue and your personal garage. Browse the car list, track your collection, inspect imported garage entries and compare their available ratings in one place.
 
-[Download the latest release](https://github.com/ddd914142-cpu/Horizon-Archive/releases/latest) · [User guide](USER-README.md#english-user-guide) · [Build from source](BUILD.md) · [Русский](#русский)
+[Download the latest release](https://github.com/ddd914142-cpu/Horizon-Archive/releases/latest) · [User guide](docs/USER-README.md#english-user-guide) · [Build from source](docs/BUILD.md) · [Русский](#русский)
 
 ## What you can do
 
@@ -42,13 +42,13 @@ To import a garage, the game data and a supported save must be accessible on the
 - Garage PI may be approximate. Some upgrade names, ratings or previews may be unavailable, depending on the save and game data.
 - An internet connection is needed to update the catalogue. Save availability depends on the game installation and profile.
 - Logs are stored in `%LOCALAPPDATA%\HorizonArchive\logs`. Review logs and other files for personal information before sharing them.
-- Version 1.0.0 was not tested on a clean Windows installation or in a real environment without WebView2. See the [user guide](USER-README.md#english-user-guide) for troubleshooting.
+- Version 1.0.0 was not tested on a clean Windows installation or in a real environment without WebView2. See the [user guide](docs/USER-README.md#english-user-guide) for troubleshooting.
 
 ## Building and licensing
 
-Building requires Windows, .NET SDK 10 and the configured NuGet dependencies. Packaging also requires Visual C++ Build Tools and the Windows SDK; see [BUILD.md](BUILD.md).
+Building requires Windows, .NET SDK 10 and the configured NuGet dependencies. Packaging also requires Visual C++ Build Tools and the Windows SDK; see [BUILD.md](docs/BUILD.md). Application code is in `src/`, the interface in `WebUI/`, tests and packaging tools in `tools/`, and documentation in `docs/`.
 
-Original Horizon Archive code is licensed under [GPL-3.0-only](LICENSE). Third-party components retain their own notices and terms. The provenance and distribution rights of some included materials remain unresolved; see [LICENSE-NOTICE.md](LICENSE-NOTICE.md) and [RELEASE-LICENSING-REVIEW.md](RELEASE-LICENSING-REVIEW.md).
+Original Horizon Archive code is licensed under [GPL-3.0-only](LICENSE). Third-party components retain their own notices and terms. The provenance and distribution rights of some included materials remain unresolved; see [LICENSE-NOTICE.md](docs/LICENSE-NOTICE.md) and [RELEASE-LICENSING-REVIEW.md](docs/RELEASE-LICENSING-REVIEW.md).
 
 Horizon Archive is an unofficial project and is not affiliated with or endorsed by Microsoft or the developers of Forza.
 
@@ -58,7 +58,7 @@ Horizon Archive is an unofficial project and is not affiliated with or endorsed 
 
 Horizon Archive — неофициальное приложение для Windows, которое помогает изучать каталог автомобилей **Forza Horizon 6** и вести личный гараж. Оно объединяет список машин, отметки коллекции, импорт гаража и сравнение доступных характеристик.
 
-[Скачать последнюю версию](https://github.com/ddd914142-cpu/Horizon-Archive/releases/latest) · [Руководство пользователя](USER-README.md) · [Сборка из исходников](BUILD.md) · [English](#horizon-archive)
+[Скачать последнюю версию](https://github.com/ddd914142-cpu/Horizon-Archive/releases/latest) · [Руководство пользователя](docs/USER-README.md) · [Сборка из исходников](docs/BUILD.md) · [English](#horizon-archive)
 
 ### Каталог
 
@@ -96,12 +96,12 @@ Horizon Archive — неофициальное приложение для Windo
 - PI машин в гараже может вычисляться приблизительно. Некоторые названия улучшений, характеристики или превью могут отсутствовать в зависимости от сохранения и данных игры.
 - Для обновления каталога нужен интернет. Доступность сохранения зависит от установки игры и профиля.
 - Журналы находятся в `%LOCALAPPDATA%\HorizonArchive\logs`. Перед отправкой кому-либо проверьте журналы и другие файлы на наличие личных данных.
-- Версия 1.0.0 не проверялась на чистой Windows и при реальном отсутствии WebView2. Подробности и устранение неполадок — в [руководстве пользователя](USER-README.md).
+- Версия 1.0.0 не проверялась на чистой Windows и при реальном отсутствии WebView2. Подробности и устранение неполадок — в [руководстве пользователя](docs/USER-README.md).
 
 ### Сборка и лицензии
 
-Для сборки нужны Windows, .NET SDK 10 и зависимости NuGet. Для упаковки также требуются Visual C++ Build Tools и Windows SDK; команды приведены в [BUILD.md](BUILD.md).
+Для сборки нужны Windows, .NET SDK 10 и зависимости NuGet. Для упаковки также требуются Visual C++ Build Tools и Windows SDK; команды приведены в [BUILD.md](docs/BUILD.md). Код приложения находится в `src/`, интерфейс — в `WebUI/`, тесты и инструменты сборки — в `tools/`, документация — в `docs/`.
 
-Оригинальный код Horizon Archive распространяется на условиях [GPL-3.0-only](LICENSE); сторонние компоненты сохраняют собственные условия и уведомления. Происхождение и права на некоторые включённые материалы остаются неустановленными: см. [LICENSE-NOTICE.md](LICENSE-NOTICE.md) и [RELEASE-LICENSING-REVIEW.md](RELEASE-LICENSING-REVIEW.md).
+Оригинальный код Horizon Archive распространяется на условиях [GPL-3.0-only](LICENSE); сторонние компоненты сохраняют собственные условия и уведомления. Происхождение и права на некоторые включённые материалы остаются неустановленными: см. [LICENSE-NOTICE.md](docs/LICENSE-NOTICE.md) и [RELEASE-LICENSING-REVIEW.md](docs/RELEASE-LICENSING-REVIEW.md).
 
 Horizon Archive — неофициальный проект, не связанный с Microsoft или разработчиками Forza и не являющийся их официальным продуктом.
