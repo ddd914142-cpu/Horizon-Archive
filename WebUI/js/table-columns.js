@@ -1,10 +1,12 @@
 // Keep the same semantic columns in headers and cells when the user changes their layout.
 (() => {
-  const ids=['action','year','make','model','type','class','pi','acquisition'];
+  const ids=['action','year','make','model','type','class','pi','price','acquisition'];
   const defaults=()=>({order:[...ids],hidden:[]});
   const valid=value=>value && Array.isArray(value.order) && Array.isArray(value.hidden) && value.order.length===ids.length && new Set(value.order).size===ids.length && value.order.every(id=>ids.includes(id)) && new Set(value.hidden).size===value.hidden.length && value.hidden.every(id=>ids.includes(id)&&!['action','model'].includes(id));
   const copy=value=>({order:[...value.order],hidden:[...value.hidden]});
-  const config={catalog:valid(window.HA_INITIAL?.settings?.catalogColumns)?copy(window.HA_INITIAL.settings.catalogColumns):defaults(),garage:valid(window.HA_INITIAL?.settings?.garageColumns)?copy(window.HA_INITIAL.settings.garageColumns):defaults()};
+  const migrate=value=>{if(value && Array.isArray(value.order) && value.order.length===ids.length-1 && !value.order.includes('price')){const order=[...value.order];order.splice(Math.max(0,order.indexOf('acquisition')),0,'price');return {...value,order}}return value};
+  const initial={catalog:migrate(window.HA_INITIAL?.settings?.catalogColumns),garage:migrate(window.HA_INITIAL?.settings?.garageColumns)};
+  const config={catalog:valid(initial.catalog)?copy(initial.catalog):defaults(),garage:valid(initial.garage)?copy(initial.garage):defaults()};
   const headers={};
   for(const [tab,view] of [['catalog','table-view'],['garage','garage-table-view']]){
     const header=document.querySelector('#'+view+' thead tr');headers[tab]=Object.fromEntries([...header.children].map((node,index)=>{node.dataset.column=ids[index];node.scope='col';return [ids[index],node]}));

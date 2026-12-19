@@ -4,7 +4,7 @@
   block.innerHTML='<h4 data-i18n="columns.title"></h4><p class="settings-help" data-i18n="columns.help"></p><select class="field" id="columns-tab" data-i18n-aria-label="columns.title"><option value="catalog" data-i18n="ui.catalog"></option><option value="garage" data-i18n="ui.garageShort"></option></select><div id="columns-list"></div><button type="button" class="btn small" id="columns-reset" data-i18n="columns.reset"></button>';
   panel.querySelector('[data-settings-reset]').before(block);HorizonI18n.apply(block);
   const select=block.querySelector('#columns-tab'),list=block.querySelector('#columns-list'),reset=block.querySelector('#columns-reset');
-  const pending=new Set(),labels={year:'ui.year',make:'ui.make',model:'ui.car',type:'ui.type',class:'ui.class',pi:null,acquisition:'ui.acquisition'};
+  const pending=new Set(),labels={year:'ui.year',make:'ui.make',model:'ui.car',type:'ui.type',class:'ui.class',pi:null,price:'ui.baseCost',acquisition:'ui.acquisition'};
   let dragged=null;
   function clearDrop(){list.querySelectorAll('.drop-before,.drop-after,.dragging').forEach(row=>row.classList.remove('drop-before','drop-after','dragging'))}
   const columnName=(tab,id)=>id==='action'?HorizonI18n.text(tab==='catalog'?'ui.owned':'ui.compare'):id==='pi'?'PI':HorizonI18n.text(labels[id]);

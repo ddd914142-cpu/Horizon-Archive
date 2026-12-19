@@ -6,6 +6,33 @@ using ForzaCryptoTool;
 using Microsoft.Data.Sqlite;
 using HorizonArchive;
 
+if (args.Contains("--price-column-migration-test"))
+{
+    var config = new TableColumnConfig { Order = ["model", "make", "year", "action", "type", "class", "pi", "acquisition"], Hidden = ["type"] };
+    if (!config.IsValid()) throw new Exception("Legacy configuration rejected.");
+    config.MigrateLegacy();
+    if (!config.IsValid() || string.Join(",", config.Order) != "model,make,year,action,type,class,pi,price,acquisition" || config.Hidden.Single() != "type")
+        throw new Exception("Legacy column preferences not preserved.");
+    var bad = new TableColumnConfig { Order = ["model", "model", "year", "action", "type", "class", "pi", "acquisition"] };
+    bad.MigrateLegacy();
+    if (bad.IsValid()) throw new Exception("Invalid legacy configuration accepted.");
+    Console.WriteLine("Price column: legacy order and hidden columns preserved; invalid configuration rejected.");
+    return 0;
+}
+
+if (args.Contains("--catalog-base-cost-test"))
+{
+    var options = new JsonSerializerOptions { PropertyNameCaseInsensitive = true };
+    var cars = JsonSerializer.Deserialize<List<Car>>(File.ReadAllText(Path.Combine(AppContext.BaseDirectory, "Data", "cars.json")), options) ?? throw new Exception("Catalogue missing.");
+    var prices = GarageReader.CatalogPricesByName(GarageDiscovery.FindGameRoot(), cars);
+    if (prices.Count == 0 || prices.Values.Any(value => value <= 0)) throw new Exception("No usable catalog values.");
+    Console.WriteLine($"Catalog values: {prices.Count} matched of {cars.Count}; all displayed values positive.");
+    if (prices.TryGetValue("2025 GR GT (Prototype)", out long grValue)) Console.WriteLine($"GR GT (Prototype) base value: {grValue} CR");
+    var names = GarageReader.CatalogNamesById(GarageDiscovery.FindGameRoot(), cars);
+    foreach (var car in cars.Where(car => !prices.ContainsKey(car.Name))) Console.WriteLine($"Value unavailable: {car.Name}; mapped game IDs: {string.Join(", ", names.Where(pair => pair.Value == car.Name).Select(pair => pair.Key))}");
+    return 0;
+}
+
 if (args.Contains("--theme-export-options-test"))
 {
     var original = new UserThemeStore.Theme { Name = "test", BackgroundId = "background", Overrides = new() { ["base.bg"] = "#123456" }, Appearance = new ThemePackage.Appearance(CarPreviewMode: "custom", CarPreviewColor: "#123456", PartPreviewMode: "white", PartPreviewColor: "#ffffff", SolidColor: "#010203") };

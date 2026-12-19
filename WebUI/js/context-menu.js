@@ -53,7 +53,7 @@
       item(HorizonI18n.text('ui.updateGarage'), () => $('update-garage').click());
       if (currentTab === 'catalog' || currentTab === 'garage') item(HorizonI18n.text('context.resetFilters'), () => {
         const panel = $('panel-' + currentTab);
-        panel.querySelectorAll('.toolbar select,.toolbar input[type=search]').forEach(control => { control.value = ''; });
+        panel.querySelectorAll('.toolbar select,.toolbar input[type=search],.toolbar input[type=number]').forEach(control => { control.value = ''; });
         window.HorizonFilterPrefs?.save();
         render();
       });

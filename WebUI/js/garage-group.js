@@ -34,7 +34,7 @@
       if(group.nodes.length===1){fragment.append(group.nodes[0]);continue}
       const open=expanded.has(group.key);
       if(isTable){
-        const head=document.createElement('tr'),cell=document.createElement('td');head.className='garage-group-heading';cell.colSpan=8;
+        const head=document.createElement('tr'),cell=document.createElement('td');head.className='garage-group-heading';cell.colSpan=window.HorizonTableColumns?.ids.length||9;
         const ids=group.nodes.map(node=>{node.id='garage-group-row-'+serial++;node.hidden=!open;return node.id});
         cell.append(button(group,ids,value=>group.nodes.forEach(node=>node.hidden=!value)));head.append(cell);fragment.append(head,...group.nodes);
       }else{

@@ -184,6 +184,38 @@ internal static class GarageReader
             .Where(group => group.Select(pair => pair.Key).Distinct().Count() == 1)
             .ToDictionary(group => group.Key, group => group.First().Key, StringComparer.Ordinal);
 
+    internal static Dictionary<string, long> CatalogPricesByName(string gameRoot, IReadOnlyList<Car> catalog)
+    {
+        string gamePath = Path.Combine(gameRoot, "media", "Stripped", "gamedbRC.slt");
+        byte[] gameBytes = Fh6GameDb.Decrypt(File.ReadAllBytes(gamePath)).Plaintext;
+        string work = Path.Combine(Path.GetTempPath(), "HorizonArchive-prices-" + Guid.NewGuid().ToString("N"));
+        Directory.CreateDirectory(work);
+        try
+        {
+            string gameDb = Path.Combine(work, "game.sqlite");
+            File.WriteAllBytes(gameDb, gameBytes);
+            using var game = Open(gameDb);
+            var metadata = new GarageMetadata(game, gameRoot, catalog);
+            var prices = new Dictionary<string, long>(StringComparer.Ordinal);
+            foreach (var group in metadata.AllCars().Where(c => c.CatalogName is not null).GroupBy(c => c.CatalogName!, StringComparer.Ordinal))
+            {
+                var candidates = group.ToArray();
+                // The initial-drive version has the same localized catalogue name but a different ID and value.
+                var chosen = candidates.Length == 1 ? candidates[0]
+                    : group.Key == "2025 GR GT (Prototype)" ? candidates.SingleOrDefault(c => c.Id == 4221)
+                    : null;
+                if (chosen?.BaseCost is > 0) prices[group.Key] = chosen.BaseCost.Value;
+            }
+            return prices;
+        }
+        finally
+        {
+            try { Directory.Delete(work, true); }
+            catch (IOException) { }
+            catch (UnauthorizedAccessException) { }
+        }
+    }
+
     internal static Dictionary<long, string> CatalogNamesById(string gameRoot, IReadOnlyList<Car> catalog)
     {
         string gamePath = Path.Combine(gameRoot, "media", "Stripped", "gamedbRC.slt");

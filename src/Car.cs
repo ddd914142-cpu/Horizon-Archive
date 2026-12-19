@@ -15,6 +15,7 @@ public sealed class Car : INotifyPropertyChanged
     public string Country { get; set; } = "";
     public string Collection { get; set; } = "";
     public string AddOns { get; set; } = "";
+    public long? BaseCost { get; set; }
     private bool owned;
     [JsonIgnore] public bool Owned { get => owned; set { if (owned == value) return; owned = value; PropertyChanged?.Invoke(this, new(nameof(Owned))); } }
     public event PropertyChangedEventHandler? PropertyChanged;

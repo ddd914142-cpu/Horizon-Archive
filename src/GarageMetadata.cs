@@ -11,7 +11,7 @@ namespace HorizonArchive;
 /// <summary>Read-only localization and catalogue mapping for FH6 game data.</summary>
 internal sealed class GarageMetadata
 {
-    internal sealed record CarInfo(long Id, string Name, string? CatalogName, string Make, int Year, GarageReader.CarRatings? StockRatings);
+    internal sealed record CarInfo(long Id, string Name, string? CatalogName, string Make, int Year, GarageReader.CarRatings? StockRatings, long? BaseCost);
     internal sealed record Upgrade(string Slot, long PartId, int? Level, string Name, string IconPath, string? IconAsset, string? Details = null, string? Manufacturer = null, string? Category = null, string? NameEnglish = null, string? CategoryEnglish = null, string? NameKey = null, string? CategoryKey = null, double? LengthMillimeters = null)
     {
         public string Display => string.IsNullOrWhiteSpace(Name) ? $"{Slot} · уровень {Level?.ToString() ?? "?"}" : Name;
@@ -98,7 +98,13 @@ internal sealed class GarageMetadata
         var byNormal = new Dictionary<string, Car>();
         foreach (var car in catalog) byNormal[Normalize(car.Name)] = car;
         using var command = game.CreateCommand();
-        command.CommandText = "SELECT c.Id, c.Year, c.MakeID, c.DisplayName, m.DisplayName, c.SpeedRating, c.HandlingRating, c.AccelerationRating, c.LaunchRating, c.BrakingRating, c.OffroadRating FROM Data_Car c LEFT JOIN List_CarMake m ON c.MakeID=m.ID";
+        bool hasBaseCost;
+        using (var schema = game.CreateCommand())
+        {
+            schema.CommandText = "SELECT COUNT(*) FROM pragma_table_info('Data_Car') WHERE name = 'BaseCost'";
+            hasBaseCost = Convert.ToInt64(schema.ExecuteScalar()) > 0;
+        }
+        command.CommandText = "SELECT c.Id, c.Year, c.MakeID, c.DisplayName, m.DisplayName, c.SpeedRating, c.HandlingRating, c.AccelerationRating, c.LaunchRating, c.BrakingRating, c.OffroadRating, " + (hasBaseCost ? "c.BaseCost" : "NULL") + " FROM Data_Car c LEFT JOIN List_CarMake m ON c.MakeID=m.ID";
         using (var rows = command.ExecuteReader())
         {
             while (rows.Read())
@@ -134,7 +140,9 @@ internal sealed class GarageMetadata
                 }
                 var values = Enumerable.Range(5, 6).Select(i => rows.IsDBNull(i) ? double.NaN : Convert.ToDouble(rows.GetValue(i))).ToArray();
                 GarageReader.CarRatings? stock = values.All(v => double.IsFinite(v) && v >= 0 && v <= 10) ? new(values[0], values[1], values[2], values[3], values[4], values[5]) : null;
-                cars[id] = new(id, $"{year} {make} {model}", matched?.Name, make, year, stock);
+                string? rawCost = rows.IsDBNull(11) ? null : Convert.ToString(rows.GetValue(11), CultureInfo.InvariantCulture);
+                long? cost = long.TryParse(rawCost, NumberStyles.Integer, CultureInfo.InvariantCulture, out long parsedCost) && parsedCost > 0 ? parsedCost : null;
+                cars[id] = new(id, $"{year} {make} {model}", matched?.Name, make, year, stock, cost);
             }
         }
         using var upgrades = game.CreateCommand();

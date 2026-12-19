@@ -142,6 +142,8 @@ internal static class AppSettings
         if (result.LastTab is not ("catalog" or "garage" or "stats")) result.LastTab = "catalog";
         if (result.CatalogView is not ("table" or "cards")) result.CatalogView = "table";
         if (result.GarageView is not ("table" or "cards")) result.GarageView = "table";
+        result.CatalogColumns?.MigrateLegacy();
+        result.GarageColumns?.MigrateLegacy();
         if (result.CatalogColumns?.IsValid() != true) result.CatalogColumns = new();
         if (result.GarageColumns?.IsValid() != true) result.GarageColumns = new();
         if (result.LastCatalogView is not (null or "table" or "cards")) result.LastCatalogView = null;

@@ -20,6 +20,7 @@ internal sealed class WebPreviewWindow : Window
     private readonly Grid loadingScreen = new() { Background = new SolidColorBrush(Color.FromRgb(15, 20, 17)) };
     private readonly JsonSerializerOptions json = new() { PropertyNamingPolicy = JsonNamingPolicy.CamelCase };
     private readonly List<Car> cars;
+    private Dictionary<string, long> catalogPrices = new(StringComparer.Ordinal);
     private List<GarageReader.GarageEntry> garage = new();
     private Dictionary<string, bool> overrides = new(StringComparer.Ordinal);
     private Button? minimizeButton, maximizeButton, closeButton;
@@ -271,6 +272,7 @@ internal sealed class WebPreviewWindow : Window
                 await web.CoreWebView2.ExecuteScriptAsync("window.horizonZoomChanged?.(" + JsonSerializer.Serialize(web.ZoomFactor) + ")");
                 if (!autoBackupAttempted) { autoBackupAttempted = true; _ = CreateStartupBackupAsync(); }
                 if (!autoCatalogAttempted) { autoCatalogAttempted = true; _ = UpdateCatalogOnStartupAsync(); }
+                _ = RefreshCatalogPricesAsync();
             };
             web.CoreWebView2.NewWindowRequested += (_, args) => { args.Handled = true; };
             web.CoreWebView2.AddWebResourceRequestedFilter("https://images.horizon-archive.localhost/*", CoreWebView2WebResourceContext.Image);
@@ -298,6 +300,22 @@ internal sealed class WebPreviewWindow : Window
     }
 
     private HashSet<string> GarageNames() => garage.Where(x => x.CatalogName is not null).Select(x => x.CatalogName!).ToHashSet(StringComparer.Ordinal);
+    private async Task RefreshCatalogPricesAsync()
+    {
+        try
+        {
+            var snapshot = cars.ToArray();
+            var prices = await Task.Run(() => GarageReader.CatalogPricesByName(GarageDiscovery.FindGameRoot(), snapshot));
+            if (closing) return;
+            catalogPrices = prices;
+            foreach (var car in cars) car.BaseCost = prices.TryGetValue(car.Name, out long cost) ? cost : null;
+            await web.CoreWebView2.ExecuteScriptAsync("window.horizonCatalogPrices?.(" + JsonSerializer.Serialize(prices, json) + ")");
+        }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or InvalidDataException or Microsoft.Data.Sqlite.SqliteException or InvalidOperationException or System.Security.Cryptography.CryptographicException)
+        {
+            DiagnosticLog.Write(AppSettings.DataDirectory, "other", ex, "catalog-prices");
+        }
+    }
     private List<string> EffectiveOwned()
     {
         var result = GarageNames();
@@ -490,6 +508,7 @@ internal sealed class WebPreviewWindow : Window
         }
         if (closing) return;
         CatalogStore.Save(downloaded); cars.Clear(); cars.AddRange(downloaded.Cars); catalogCarIds = null;
+        foreach (var car in cars) car.BaseCost = catalogPrices.TryGetValue(car.Name, out long cost) ? cost : null;
         if (namesById is not null)
         {
             var reconciled = CatalogReconciliation.Apply(garage, overrides, namesById, after, previousNamesById); var oldGarage = garage; var oldOverrides = overrides;
@@ -501,6 +520,7 @@ internal sealed class WebPreviewWindow : Window
         await UpdateBootstrap();
         var result = new { cars, added = after.Except(before).Count(), removed = before.Except(after).Count(), updatedAt = downloaded.UpdatedAt.ToString("g"), matchWarning };
         await web.CoreWebView2.ExecuteScriptAsync("window.catalogUpdated(" + JsonSerializer.Serialize(result, json) + ")"); await SendSnapshot();
+        _ = RefreshCatalogPricesAsync();
     }
 
     private async Task<string> CaptureUiPreferencesAsync()
@@ -1302,6 +1322,7 @@ internal sealed class WebPreviewWindow : Window
                 string selectedRoot = AppSettings.SetGameDirectory(dialog.FolderName);
                 GameImages.Reset(); catalogCarIds = null;
                 await SendSnapshot();
+                _ = RefreshCatalogPricesAsync();
                 ArchiveDialog.Show(this, NativeLocalization.Text("native.gameSaved", ("path", selectedRoot)));
                 return;
             }

@@ -1,4 +1,10 @@
 {
+  "ui.priceFrom": "Value from",
+  "ui.priceTo": "Value to",
+
+  "ui.baseCost": "Value",
+  "ui.baseCostSort": "Value ↕",
+
   "country.australia": "Australia",
   "country.austria": "Austria",
   "country.canada": "Canada",

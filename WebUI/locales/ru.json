@@ -1,4 +1,10 @@
 {
+  "ui.priceFrom": "Стоимость от",
+  "ui.priceTo": "Стоимость до",
+
+  "ui.baseCost": "Стоимость",
+  "ui.baseCostSort": "Стоимость ↕",
+
   "country.australia": "Австралия",
   "country.austria": "Австрия",
   "country.canada": "Канада",
